@@ -26,7 +26,45 @@ This commands includes
 • Other IP Commands e.g. show ip route etc.
 <BR>
 
+## Program
+
+## Client
+```
+import socket
+
+s = socket.socket()
+s.connect(('localhost', 8000))
+
+while True:
+    h = input("Enter the website you want to ping (or type 'exit' to quit): ")
+    s.send(h.encode())
+    if h == 'exit': break
+    print(s.recv(4096).decode())
+
+s.close()
+```
+## Server
+```
+import socket
+from pythonping import ping
+
+s = socket.socket()
+s.bind(('localhost', 8000))
+s.listen(1)
+c, _ = s.accept()
+
+while True:
+    h = c.recv(1024).decode()
+    if h == 'exit': 
+        print("Client disconnected.")
+        break
+    try: c.send(str(ping(h, count=4)).encode())
+    except: c.send(b"Ping error")
+
+c.close()
+```
 ## Output
+<img width="1245" height="292" alt="image" src="https://github.com/user-attachments/assets/f08735d8-447c-4a25-87a3-68bb4dad1cb8" />
 
 ## Result
 Thus Execution of Network commands Performed 
